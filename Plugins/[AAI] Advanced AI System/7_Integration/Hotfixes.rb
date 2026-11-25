@@ -216,6 +216,8 @@ module AAI_ChoiceLockStruggleFix
     return false unless battler.respond_to?(:effects)
     locked_id = battler.effects[PBEffects::ChoiceBand]
     return false unless locked_id
+    return false unless battler.hasActiveItem?([:CHOICEBAND, :CHOICESPECS, :CHOICESCARF]) ||
+                        battler.hasActiveAbility?(:GORILLATACTICS)
     return false unless battler.pbHasMove?(locked_id)
     locked_move = battler.moves.find { |m| m && m.id == locked_id }
     return false unless locked_move

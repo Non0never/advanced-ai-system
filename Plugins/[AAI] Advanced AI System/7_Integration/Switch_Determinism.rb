@@ -21,7 +21,7 @@ class Battle::AI
   alias_method :aai_dice_pbAIRandom, :pbAIRandom unless method_defined?(:aai_dice_pbAIRandom) || private_method_defined?(:aai_dice_pbAIRandom)
 
   def pbAIRandom(x)
-    return [x.to_i - 1, 0].max if @aai_suppress_decision_dice
+    return x.to_i / 2 if @aai_suppress_decision_dice
     aai_dice_pbAIRandom(x)
   end
 end

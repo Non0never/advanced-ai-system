@@ -1,3 +1,5 @@
+Battle::Visuals = Battle::Scene if !defined?(Battle::Visuals)
+
 
 
 module AdvancedAI

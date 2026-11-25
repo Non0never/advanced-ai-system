@@ -1099,6 +1099,8 @@ class Battle::AI
       copy
     end
     preview.instance_variable_set(:@battlers, copies)
+    preview.instance_variable_set(:@abilitiesUsedPerSwitchIn,
+                                  @battle.abilitiesUsedPerSwitchIn.map { |side| side.map(&:dup) })
     preview.moldBreaker = false
     probe = Battle::Battler.new(preview, index)
     probe.pbInitialize(pkmn.clone, -1)

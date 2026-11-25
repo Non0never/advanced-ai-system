@@ -206,8 +206,8 @@ if defined?(Battle) && Battle.method_defined?(:pbCanTerastallize?)
     end
   end
 
-  if defined?(Battle::Scene) && Battle::Scene.method_defined?(:pbAddTypesDisplay)
-    class Battle::Scene
+  if defined?(Battle::Visuals) && Battle::Visuals.method_defined?(:pbAddTypesDisplay)
+    class Battle::Visuals
 
       def pbAddTypesDisplay(xpos, ypos, battler, poke)
         return unless battler && poke

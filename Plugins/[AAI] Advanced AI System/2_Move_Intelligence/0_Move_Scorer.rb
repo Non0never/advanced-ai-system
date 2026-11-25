@@ -93,20 +93,27 @@ class Battle::AI
     end
 
     fc = move.function_code.to_s rescue ""
-    if fc.include?("UserFaints") || [:EXPLOSION, :SELFDESTRUCT, :MISTYEXPLOSION, :FINALGAMBIT].include?(move.id)
-      remaining = @battle.pbAbleCount(user.index & 1) rescue 1
+    if fc.start_with?("UserFaints") || [:EXPLOSION, :SELFDESTRUCT, :MISTYEXPLOSION, :FINALGAMBIT].include?(move.id)
+      remaining = (@battle.pbAbleCount(user.index) rescue 1)
+      return -200 if remaining <= 1
       hp_pct = user.hp.to_f / [user.totalhp, 1].max
-      selfko_penalty = 0
-      if remaining > 1
-
-        selfko_penalty -= 150
-        selfko_penalty += 60 if hp_pct < 0.2
-        selfko_penalty += 30 if hp_pct < 0.35
-      elsif hp_pct > 0.5
-        selfko_penalty -= 80
+      selfko_score = 60
+      if hp_pct < 0.2
+        selfko_score += 30
+      elsif hp_pct < 0.35
+        selfko_score += 15
+      elsif hp_pct > 0.7
+        selfko_score -= 60
       end
-      selfko_penalty -= 60 if move.id == :FINALGAMBIT && hp_pct < 0.3
-      return selfko_penalty
+      if move.damagingMove? && fc != "UserFaintsFixedDamageUserHP"
+        rough = (calculate_rough_damage(move, user, target) rescue 0)
+        if rough >= target.hp
+          selfko_score += 60
+        elsif rough < target.hp / 2
+          selfko_score -= 40
+        end
+      end
+      return selfko_score
     end
 
     if user.effects[PBEffects::HealBlock] > 0

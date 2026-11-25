@@ -293,19 +293,19 @@ end
 
 class Battle::Battler
   def can_dynamax?
-    return false unless defined?(Battle::Scene::USE_DYNAMAX_GRAPHICS)
+    return false unless defined?(Battle::Visuals::USE_DYNAMAX_GRAPHICS)
     return true if @battle.pbCanDynamax?(@index)
     return true if @pokemon &&  @pokemon.dynamax_lvl && @pokemon.dynamax_lvl > 0
     return false
   end
 
   def dynamax?
-    return false unless defined?(Battle::Scene::USE_DYNAMAX_GRAPHICS)
+    return false unless defined?(Battle::Visuals::USE_DYNAMAX_GRAPHICS)
     return @pokemon&.dynamax? || false
   end
 
   def gmax?
-    return false unless defined?(Battle::Scene::USE_DYNAMAX_GRAPHICS)
+    return false unless defined?(Battle::Visuals::USE_DYNAMAX_GRAPHICS)
     return @pokemon&.gmax? || false
   end
 

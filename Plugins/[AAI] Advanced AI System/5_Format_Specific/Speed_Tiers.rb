@@ -74,9 +74,11 @@ module AdvancedAI
       return false unless skill_level >= 70
       return false unless battler
 
-      if battler.item_id
-        return battler.item_id == :CHOICESCARF
-      end
+      known_item = battler.item_id
+      return known_item == :CHOICESCARF if known_item
+
+      real = battler.respond_to?(:battler) ? battler.battler : battler
+      return false if real.instance_variable_get(:@item_id).nil?
 
       return true if COMMON_SCARF_USERS.include?(battler.species)
 
