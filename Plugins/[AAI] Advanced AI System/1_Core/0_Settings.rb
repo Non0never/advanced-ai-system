@@ -135,7 +135,7 @@ module AdvancedAI
 
     safe_message = message.to_s
     stamp = Time.now.strftime("%H:%M:%S.%L") rescue "--:--:--.---"
-    formatted = "[#{stamp}] [SC/AI      ] DEBUG #{source}: #{safe_message}"
+    formatted = "[#{stamp}] [AAI] DEBUG #{source}: #{safe_message}"
 
     if DEBUG_MODE || LOG_TO_CONSOLE
       puts formatted
