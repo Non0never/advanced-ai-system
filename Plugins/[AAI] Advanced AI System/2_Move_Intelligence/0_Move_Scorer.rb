@@ -1033,7 +1033,7 @@ class Battle::AI
         score += 25 if alive <= 2
       end
 
-    when "ParalyzeTarget"
+    when "ParalyzeTarget", "ParalyzeTargetIfNotTypeImmune"
 
       if target.pbHasType?(:ELECTRIC)
         score -= 200
@@ -1240,7 +1240,7 @@ class Battle::AI
     end
 
     if target.hasActiveAbility?(:NATURALCURE) && !AdvancedAI::Utilities.ignores_ability?(user, move, target)
-      if ["ParalyzeTarget", "BurnTarget", "PoisonTarget", "BadPoisonTarget", "SleepTarget"].include?(move.function_code)
+      if ["ParalyzeTarget", "ParalyzeTargetIfNotTypeImmune", "BurnTarget", "PoisonTarget", "BadPoisonTarget", "SleepTarget"].include?(move.function_code)
         score -= 30
       end
     end
@@ -1257,7 +1257,7 @@ class Battle::AI
           score -= 40
           score -= 20 if move.function_code == "BadPoisonTarget"
         end
-      when "ParalyzeTarget"
+      when "ParalyzeTarget", "ParalyzeTargetIfNotTypeImmune"
         if user.status == :NONE
           score -= 45
         end

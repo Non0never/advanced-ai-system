@@ -193,7 +193,7 @@ module AdvancedAI
         case move.function_code
         when "RaiseUserAtk1", "RaiseUserSpAtk1"
           reasons << "Setup sweep"
-        when "ParalyzeTarget"
+        when "ParalyzeTarget", "ParalyzeTargetIfNotTypeImmune"
           reasons << "Paralyze fast threat"
         when "BurnTarget"
           reasons << "Burn physical attacker"

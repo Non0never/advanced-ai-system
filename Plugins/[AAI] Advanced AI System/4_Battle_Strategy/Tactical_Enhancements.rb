@@ -827,7 +827,7 @@ module AdvancedAI
         end
 
         if target && target.respond_to?(:hasActiveAbility?) && target.hasActiveAbility?(:HARVEST) && target.respond_to?(:item_id) && target.item_id == :LUMBERRY
-          if move.statusMove? && ["ParalyzeTarget", "BurnTarget", "PoisonTarget",
+          if move.statusMove? && ["ParalyzeTarget", "ParalyzeTargetIfNotTypeImmune", "BurnTarget", "PoisonTarget",
               "BadPoisonTarget", "SleepTarget"].include?(move.function_code)
             total -= 40
             AdvancedAI.log("Status vs Harvest+Lum: -40 (cured and regrown)", "Tactical")
