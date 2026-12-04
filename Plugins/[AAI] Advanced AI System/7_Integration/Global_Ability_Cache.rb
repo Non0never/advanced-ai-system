@@ -1,9 +1,9 @@
 module AdvancedAI
   module GlobalAbilityCache
     module BattleExt
-      def pbCheckGlobalAbility(abil, check_mold_breaker = false)
+      def pbCheckGlobalAbility(abil, *args)
         cache = @aai_global_ability_cache
-        return super if !cache || check_mold_breaker || !@aai_global_ability_cache_owner.equal?(self)
+        return super if !cache || args[0] || !@aai_global_ability_cache_owner.equal?(self)
         return cache[abil] if cache.key?(abil)
         cache[abil] = super
       end

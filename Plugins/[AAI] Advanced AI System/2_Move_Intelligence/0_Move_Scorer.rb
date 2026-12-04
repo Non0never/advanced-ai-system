@@ -2277,7 +2277,8 @@ class Battle::AI
     return 0 if AdvancedAI::Utilities.type_absorbing_immunity?(user, target, effective_type, move)
 
     bp = override_bp || move.power
-    if !override_bp && bp == 1 && move.respond_to?(:move)
+    if !override_bp && bp == 1 && move.respond_to?(:move) &&
+       Battle::AI::Handlers.respond_to?(:get_base_power)
       ai_user = user.is_a?(Battle::AI::AIBattler) ? user : (@battlers[user.index] rescue nil)
       ai_target = target.is_a?(Battle::AI::AIBattler) ? target : (@battlers[target.index] rescue nil)
       if ai_user && ai_target
